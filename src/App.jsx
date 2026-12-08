@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Bell, Check, CheckCheck, ChevronDown, ChevronRight, CircleHelp, Clock3, Copy, Gift, Heart, Home, Inbox, LogOut, Menu, MessageCircle, MoreHorizontal, Plus, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Ticket, User, Users, X, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bell, Check, CheckCheck, ChevronDown, ChevronRight, CircleHelp, Clock3, Copy, Gift, Heart, Home, Inbox, ImagePlus, LogOut, Menu, MessageCircle, MoreHorizontal, Plus, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Ticket, User, Users, X, Zap } from 'lucide-react';
 
 const seed = [
  {id:'book-1',title:'Pequenas grandes aventuras',kind:'romantico',from:'Você',to:'Alex',cover:'#f6a5a0',message:'Um monte de desculpas para estarmos juntos. 💌',created:'08 dez 2026',tickets:[
