@@ -92,3 +92,5 @@ function PageHeading({eyebrow,title,subtitle}){return <div className="page-headi
 function Filter({value,onChange}){return <select className="filter-select" value={value} onChange={e=>onChange(e.target.value)}><option value="all">Todos os tipos</option><option value="romantico">Romântico</option><option value="amizade">Amizade</option><option value="especial">Especial</option></select>}
 function Empty({title,text}){return <div className="empty-state"><div>♡</div><h3>{title}</h3><p>{text}</p></div>}
 function Modal({title,onClose,children}){return <div className="modal-backdrop" onMouseDown={e=>e.target===e.currentTarget&&onClose()}><section className="modal"><button className="icon-btn modal-close" onClick={onClose}><X size={19}/></button><h2>{title}</h2>{children}</section></div>}
+
+export default App;
