@@ -27,3 +27,15 @@
 .story-preview span,.story-preview small{font:500 8px 'DM Mono';letter-spacing:1.1px}
 .story-preview b{font:800 25px/1.12 Manrope;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.ticket-card.tear-request::after,.ticket-card.tear-approval::after,.ticket-card.tear-request .ticket-edge,.ticket-card.tear-approval .ticket-content{animation:none!important}}
+
+
+/* Editorial story composer */
+.story-preview{position:relative;overflow:hidden;min-height:390px;max-height:520px;width:min(100%,260px);aspect-ratio:9/16;margin:14px auto 18px;padding:22px 18px 26px;border:7px solid rgba(255,255,255,.58);border-radius:4px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;text-align:left;color:#302c32;background:radial-gradient(ellipse at 90% 12%,rgba(255,255,255,.8),transparent 35%),linear-gradient(145deg,#f5c7b8 0%,#eee0d0 53%,#c4d0e9 100%);box-shadow:0 14px 35px rgba(49,40,43,.15)}
+.story-preview:before{content:'✳';position:absolute;right:12px;top:55px;font-size:100px;line-height:1;opacity:.18}
+.story-preview span{font:700 8px 'DM Mono';letter-spacing:1.6px;position:relative}
+.story-preview b{font:800 27px/1.05 Georgia,serif;letter-spacing:-.6px;max-width:100%;overflow-wrap:anywhere;position:relative}
+.story-preview small{font:700 8px 'DM Mono';letter-spacing:1px;position:relative}
+.story-preview p{font:italic 13px/1.35 Georgia,serif;max-width:95%;margin:0;position:relative}
+.story-photo-upload{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border:1px dashed #cfc3ba;border-radius:10px;background:#faf7f2;color:#62565a;font-size:11px;font-weight:700;cursor:pointer}
+.story-photo-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:600px){.story-preview{width:min(100%,225px);min-height:340px}}
