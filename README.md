@@ -1,24 +1,31 @@
 # Gift Me Time
 
-A playful, mobile-first experience for gifting shared time through redeemable ticket booklets.
+**Presentes que viram tempo junto.** Uma experiência mobile-first para criar talões de momentos, presentear alguém e combinar o resgate de cada ticket.
 
-## Ticket collections
-- **Romântico** — the primary collection.
-- **Amizade** — experiences to share with friends.
-- **Especial** — personal, meaningful moments.
+## Experiência incluída
+- Três coleções: Romântico, Amizade e Especial.
+- Criação de talões com capa, mensagem e tickets personalizados.
+- Talões verticais com estados disponível, aguardando aprovação e utilizado.
+- Pedidos de resgate: só quem criou o presente pode aprovar ou recusar.
+- Sugestões de alteração enviadas pelo destinatário; a versão original só muda após aprovação de quem criou.
+- Compartilhamento por link ou menu nativo do dispositivo (inclui WhatsApp via compartilhamento).
+- Áreas de início, criar talão, recebidos, enviados, atividades e perfil.
+- Busca, filtros, indicadores e prévia do talão.
+- Dados demonstrativos persistidos no navegador via localStorage.
 
-## Redemption flow
-1. A sender creates a booklet and assigns tickets to a recipient.
-2. The recipient requests to redeem a ticket.
-3. The sender approves or declines the request.
-4. Only after approval is the ticket marked as consumed.
+## Rodar localmente
+```bash
+npm install
+npm run dev
+```
 
-## Product principles
-- No chat.
-- Vertical ticket booklet with used and available tickets clearly visible.
-- Profiles with photos.
-- Views for home, creating booklets, received gifts, sent gifts, activity/approvals, and profile.
-- Responsive, mobile-first interface with a playful Y2K-inspired visual identity.
+## Build
+```bash
+npm run build
+npm run preview
+```
 
-## Current scope
-This repository starts with the front-end experience and local demo data. Authentication, access controls, Hotmart, and Gmail integrations are intentionally deferred.
+## Importante: etapa demonstrativa
+O produto visual e os fluxos de interface estão implementados com dados locais de demonstração. O cadastro/login mostrado é uma prévia e **não autentica usuários de verdade**. Links compartilhados nesta versão são demonstrativos e não concedem acesso privado em outro dispositivo. Para privacidade real, múltiplos usuários, convites seguros, armazenamento compartilhado, aprovação transacional e recuperação de conta, conectar autenticação e banco de dados (ex.: Supabase), políticas de acesso por remetente/destinatário e serviço de e-mail antes de produção.
+
+Hotmart e Gmail permanecem fora desta etapa, conforme o escopo acordado.
