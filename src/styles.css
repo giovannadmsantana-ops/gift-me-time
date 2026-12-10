@@ -243,42 +243,47 @@ body{background:radial-gradient(ellipse at 12% 4%,rgba(239,215,199,.22),transpar
 @media(max-width:600px){.timeline-filters{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.timeline-filters button{padding:10px 4px;font-size:9px}.timeline-simple-list{gap:9px;padding-left:0}.timeline-simple-list:before{left:21px}.timeline-simple-item{grid-template-columns:43px minmax(0,1fr);gap:8px;min-height:88px;padding:11px 12px 11px 0;border-radius:15px}.timeline-simple-icon{width:34px;height:34px}.timeline-simple-item h3{font-size:14px}.timeline-simple-item p{font-size:10px}.timeline-simple-item>div:after{right:0;font-size:17px}}
 
 
-/* Linha do tempo em percurso contínuo */
-.timeline-journey{position:relative;max-width:1040px;margin:12px auto 28px;padding:6px 0 12px}
-.timeline-journey-start,.timeline-journey-end{display:flex;flex-direction:column;align-items:center;gap:5px;color:#a9877c}
-.timeline-journey-start>span,.timeline-journey-end>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f5e9df;border:1px solid #ead7ca;color:#b77d70;font:22px Georgia}
-.timeline-journey-start small,.timeline-journey-end small{font:700 8px 'DM Mono';letter-spacing:1.8px}
-.timeline-journey-track{position:relative;padding:12px 0 18px}
-.timeline-journey-track:before{content:"";position:absolute;z-index:0;left:50%;top:0;bottom:0;width:82px;transform:translateX(-50%);background-repeat:repeat-y;background-position:center top;background-size:82px 210px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='82' height='210' viewBox='0 0 82 210'%3E%3Cpath d='M41 -8 C5 27 77 58 41 94 S5 157 41 218' fill='none' stroke='%23d7b8aa' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M33 -8 C-3 27 69 58 33 94 S-3 157 33 218' fill='none' stroke='%23ead9ce' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M49 -8 C13 27 85 58 49 94 S13 157 49 218' fill='none' stroke='%23ead9ce' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")}
-.timeline-milestone{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);align-items:center;min-height:174px}
-.timeline-milestone-card{grid-row:1;width:min(100%,390px);padding:20px 23px 22px;border:1px solid #eadfd6;border-radius:19px 19px 19px 5px;background:linear-gradient(135deg,#fffefa,#fbf5ef);box-shadow:0 9px 24px rgba(73,52,43,.055);transition:transform .2s,box-shadow .2s}
-.timeline-milestone.is-left .timeline-milestone-card{grid-column:1;justify-self:end;margin-right:22px}
-.timeline-milestone.is-right .timeline-milestone-card{grid-column:3;justify-self:start;margin-left:22px;border-radius:19px 19px 5px 19px}
-.timeline-milestone-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(73,52,43,.09)}
-.timeline-milestone-date{display:inline-block;margin-bottom:9px;padding:6px 10px;border-radius:999px;background:#f3e7dd;color:#a57569;font:700 9px 'DM Mono';letter-spacing:.35px}
-.timeline-milestone-card h3{margin:0 0 6px;color:#443940;font:700 17px Georgia,serif;letter-spacing:-.2px}
+
+/* Linha do tempo: percurso contínuo, marcos alternados e leitura clara */
+.timeline-journey{position:relative;max-width:980px;margin:24px auto 30px;padding:8px 0 14px}
+.timeline-journey-start,.timeline-journey-end{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:#9d786d}
+.timeline-journey-start>span,.timeline-journey-end>span{display:grid;place-items:center;width:38px;height:38px;border:1px solid #e7d3c7;border-radius:50%;background:#fffaf5;color:#b47f70;font:23px Georgia;box-shadow:0 3px 10px #6146380c}
+.timeline-journey-start small,.timeline-journey-end small{font:700 8px 'DM Mono';letter-spacing:1.7px}
+.timeline-journey-track{position:relative;padding:22px 0 26px}
+.timeline-journey-track:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,#e8c9b9,#d8b6a9 48%,#e8c9b9);border-radius:2px}
+.timeline-milestone{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);align-items:center;min-height:160px}
+.timeline-milestone-card{position:relative;grid-row:1;width:min(100%,370px);padding:18px 21px 19px;border:1px solid #eaded5;border-radius:16px;background:#fffdfa;box-shadow:0 7px 22px rgba(83,59,47,.055)}
+.timeline-milestone.is-left .timeline-milestone-card{grid-column:1;justify-self:end;margin-right:20px}
+.timeline-milestone.is-right .timeline-milestone-card{grid-column:3;justify-self:start;margin-left:20px}
+.timeline-milestone-card:after{content:"";position:absolute;top:50%;width:20px;height:1px;background:#d9b9aa}
+.timeline-milestone.is-left .timeline-milestone-card:after{right:-21px}
+.timeline-milestone.is-right .timeline-milestone-card:after{left:-21px}
+.timeline-milestone-date{display:inline-block;margin-bottom:8px;padding:5px 9px;border-radius:5px;background:#f4e8df;color:#986d61;font:700 9px 'DM Mono';letter-spacing:.35px}
+.timeline-milestone-card h3{margin:0 0 6px;color:#42383c;font:700 17px Georgia,serif}
 .timeline-milestone-card p{margin:0;color:#817579;font:400 11px/1.55 'DM Sans',sans-serif}
-.timeline-milestone-marker{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:2;display:grid;place-items:center;width:58px;height:58px;border:5px solid #fffaf5;border-radius:50%;background:#f6e4d9;color:#b87969;box-shadow:0 0 0 1px #e4cfc2,0 6px 17px rgba(73,52,43,.13)}
-.timeline-milestone-marker.used{background:#e7eee3;color:#6f866b;box-shadow:0 0 0 1px #d4e0d0,0 6px 17px rgba(73,52,43,.1)}
-.timeline-milestone-marker.pending{background:#f5eedb;color:#a3854c;box-shadow:0 0 0 1px #e8ddbf,0 6px 17px rgba(73,52,43,.1)}
-.timeline-milestone-marker i{position:absolute;right:-8px;bottom:-5px;display:grid;place-items:center;width:19px;height:19px;border:2px solid #fffaf5;border-radius:50%;background:#c99a88;color:white;font:700 7px 'DM Mono';font-style:normal}
-.timeline-milestone-side{grid-row:1;align-self:end;margin-bottom:22px;color:#b49a8f;font:italic 11px Georgia;opacity:.85}
-.timeline-milestone.is-right .timeline-milestone-side{grid-column:1;justify-self:end;margin-right:22px}
-.timeline-milestone.is-left .timeline-milestone-side{grid-column:3;justify-self:start;margin-left:22px}
-.timeline-journey-end{margin-top:2px}
+.timeline-milestone-marker{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:2;display:grid;place-items:center;width:52px;height:52px;border:5px solid #fffaf5;border-radius:50%;background:#f5e4da;color:#ad7667;box-shadow:0 0 0 1px #dfc4b6,0 4px 12px rgba(83,59,47,.12)}
+.timeline-milestone-marker.used{background:#e9efe5;color:#71866b;box-shadow:0 0 0 1px #d3dfce,0 4px 12px rgba(83,59,47,.1)}
+.timeline-milestone-marker.pending{background:#f5efdE;color:#a1844f;box-shadow:0 0 0 1px #e7dbbd,0 4px 12px rgba(83,59,47,.1)}
+.timeline-milestone-marker i{position:absolute;right:-7px;bottom:-5px;display:grid;place-items:center;width:18px;height:18px;border:2px solid #fffaf5;border-radius:50%;background:#b98576;color:#fff;font:700 7px 'DM Mono';font-style:normal}
+.timeline-milestone-side{grid-row:1;align-self:end;margin-bottom:17px;color:#b29a8e;font:italic 11px Georgia}
+.timeline-milestone.is-right .timeline-milestone-side{grid-column:1;justify-self:end;margin-right:20px}
+.timeline-milestone.is-left .timeline-milestone-side{grid-column:3;justify-self:start;margin-left:20px}
+.timeline-journey-end{margin-top:0}
+.timeline-privacy{max-width:980px;margin:0 auto;border:1px solid #e7e9df;border-radius:13px;background:#f7f8f2;color:#78836f;padding:13px 16px;box-shadow:none}
 @media(max-width:680px){
- .timeline-journey{margin-top:8px;padding-left:0}
- .timeline-journey-track{padding:8px 0 12px}
- .timeline-journey-track:before{left:27px;width:58px;background-size:58px 190px}
- .timeline-milestone{grid-template-columns:55px minmax(0,1fr);min-height:132px;align-items:start}
- .timeline-milestone-marker{grid-column:1;grid-row:1;justify-self:start;margin:17px 0 0 5px;width:44px;height:44px;border-width:4px}
+ .timeline-journey{margin:16px 0 24px;padding:4px 0 10px}
+ .timeline-journey-start,.timeline-journey-end{align-items:flex-start;margin-left:8px}
+ .timeline-journey-track{padding:14px 0 18px}
+ .timeline-journey-track:before{left:24px;transform:none}
+ .timeline-milestone{grid-template-columns:50px minmax(0,1fr);min-height:122px;align-items:start}
+ .timeline-milestone-marker{grid-column:1;grid-row:1;justify-self:start;margin:13px 0 0 1px;width:44px;height:44px;border-width:4px}
  .timeline-milestone-marker svg{width:16px;height:16px}
  .timeline-milestone-marker i{width:16px;height:16px;font-size:6px}
- .timeline-milestone-card,.timeline-milestone.is-left .timeline-milestone-card,.timeline-milestone.is-right .timeline-milestone-card{grid-column:2;grid-row:1;justify-self:stretch;width:auto;margin:8px 0 13px 5px;padding:15px 15px 17px;border-radius:15px 15px 15px 5px}
+ .timeline-milestone-card,.timeline-milestone.is-left .timeline-milestone-card,.timeline-milestone.is-right .timeline-milestone-card{grid-column:2;grid-row:1;justify-self:stretch;width:auto;margin:5px 0 12px 7px;padding:14px 15px 15px;border-radius:13px}
+ .timeline-milestone-card:after{left:-8px!important;right:auto!important;width:8px}
  .timeline-milestone-card h3{font-size:15px}
  .timeline-milestone-card p{font-size:10px}
- .timeline-milestone-date{font-size:8px;margin-bottom:7px}
+ .timeline-milestone-date{font-size:8px;margin-bottom:6px}
  .timeline-milestone-side{display:none}
- .timeline-journey-start{align-items:flex-start;margin-left:13px}
- .timeline-journey-end{align-items:flex-start;margin-left:13px}
+ .timeline-privacy{font-size:11px}
 }
