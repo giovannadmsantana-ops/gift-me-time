@@ -134,9 +134,10 @@ function App(){
  const addSocialPost=post=>{
   const entity=post?.entity;
   if(!entity||!['book','ticket','person'].includes(entity.type)||!entity.id||!entity.title){notify('Toda publicação precisa estar ligada a um talão, presente, ticket ou pessoa.');return false}
-  let added=false;
-  setStore(s=>{const currentSocial=s.social||normalizeSocial(initialSocial);const duplicate=(currentSocial.posts||[]).some(item=>item.authorId==='me'&&item.kind===post.kind&&item.entity?.id===entity.id);if(duplicate)return s;added=true;return {...s,social:{...currentSocial,posts:[{id:'post-'+uid(),time:'Agora',likes:0,liked:false,comments:[],...post},...(currentSocial.posts||[])]}}});
-  if(!added){notify('Esse item já foi compartilhado no seu feed.');return false}
+  const currentSocial=store.social||normalizeSocial(initialSocial);
+  const duplicate=(currentSocial.posts||[]).some(item=>item.authorId==='me'&&item.kind===post.kind&&item.entity?.id===entity.id);
+  if(duplicate){notify('Esse item já foi compartilhado no seu feed.');return false}
+  setStore(s=>{const latest=s.social||normalizeSocial(initialSocial);return {...s,social:{...latest,posts:[{id:'post-'+uid(),time:'Agora',likes:0,liked:false,comments:[],...post},...(latest.posts||[])]}}});
   return true;
 };
  const sendFriendRequest=person=>{setStore(s=>{const currentSocial=s.social||initialSocial;if(currentSocial.friends.some(x=>x.id===person.id)||currentSocial.outgoing.some(x=>x.id===person.id))return s;return {...s,social:{...currentSocial,outgoing:[{...person,time:'Agora'},...currentSocial.outgoing]}}});notify('Solicitação enviada nesta demonstração.');};
