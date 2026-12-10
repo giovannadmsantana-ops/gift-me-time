@@ -287,3 +287,68 @@ body{background:radial-gradient(ellipse at 12% 4%,rgba(239,215,199,.22),transpar
  .timeline-milestone-side{display:none}
  .timeline-privacy{font-size:11px}
 }
+
+
+/* Acabamento orgânico: caminho curvo e pequenos detalhes */
+.timeline-journey-track:before{
+  left:50%;
+  width:76px;
+  height:100%;
+  transform:translateX(-50%);
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='160' viewBox='0 0 76 160'%3E%3Cpath d='M38 0 C38 22 8 28 8 48 C8 65 38 64 38 80 C38 96 68 95 68 112 C68 132 38 138 38 160' fill='none' stroke='%23d7b6a8' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M32 0 C32 22 2 28 2 48 C2 65 32 64 32 80 C32 96 62 95 62 112 C62 132 32 138 32 160' fill='none' stroke='%23ead9cf' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M44 0 C44 22 14 28 14 48 C14 65 44 64 44 80 C44 96 74 95 74 112 C74 132 44 138 44 160' fill='none' stroke='%23ead9cf' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") center top/76px 160px repeat-y;
+  border:0;
+}
+.timeline-milestone-marker{
+  width:56px;height:56px;
+  border:5px solid #fffdf9;
+  box-shadow:0 0 0 1px #dfc4b6,0 0 0 5px rgba(245,232,222,.52),0 7px 17px rgba(83,59,47,.13);
+}
+.timeline-milestone-marker:before{
+  content:"✦";
+  position:absolute;
+  top:-12px;right:-13px;
+  color:#c99a87;
+  font:12px Georgia;
+  text-shadow:0 1px 0 #fff;
+}
+.timeline-milestone-marker.used{box-shadow:0 0 0 1px #d3dfce,0 0 0 5px rgba(233,239,229,.6),0 7px 17px rgba(83,59,47,.1)}
+.timeline-milestone-marker.pending{box-shadow:0 0 0 1px #e7dbbd,0 0 0 5px rgba(245,239,222,.65),0 7px 17px rgba(83,59,47,.1)}
+.timeline-milestone-card{
+  overflow:visible;
+  border-radius:17px 17px 17px 6px;
+  background:linear-gradient(145deg,#fffefa 0%,#fffaf6 100%);
+  box-shadow:0 8px 22px rgba(83,59,47,.055),inset 0 1px 0 #fff;
+}
+.timeline-milestone:nth-child(even) .timeline-milestone-card{
+  background:linear-gradient(145deg,#fffefa 0%,#f9f7f2 100%);
+}
+.timeline-milestone-card:before{
+  content:"✧";
+  position:absolute;
+  right:15px;top:12px;
+  color:#d8b6a7;
+  font:17px Georgia;
+  opacity:.85;
+}
+.timeline-milestone-date{
+  border-radius:999px;
+  padding:6px 11px;
+  background:#f5e9e0;
+  box-shadow:inset 0 0 0 1px rgba(222,195,179,.28);
+}
+.timeline-milestone.is-right .timeline-milestone-card{border-radius:17px 17px 6px 17px}
+.timeline-journey-start>span,.timeline-journey-end>span{
+  width:42px;height:42px;
+  box-shadow:0 0 0 5px rgba(245,232,222,.48),0 5px 14px rgba(83,59,47,.08);
+}
+.timeline-journey-start>span{font-size:21px}
+.timeline-journey-end>span{font-size:25px;color:#bd8c80}
+@media(max-width:680px){
+ .timeline-journey-track:before{
+   left:24px;width:56px;height:100%;transform:none;
+   background-size:56px 122px;
+ }
+ .timeline-milestone-marker{width:47px;height:47px}
+ .timeline-milestone-marker:before{top:-10px;right:-10px;font-size:10px}
+ .timeline-milestone-card:before{right:11px;top:9px;font-size:14px}
+}
