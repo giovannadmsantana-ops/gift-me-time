@@ -123,3 +123,13 @@ body{background:radial-gradient(ellipse at 12% 4%,rgba(239,215,199,.22),transpar
 .subscription-help p{font-size:10px;line-height:1.55;margin:0}
 .subscription-help b{color:#4d6a52}
 @media(max-width:700px){.subscription-current{grid-template-columns:1fr;padding:23px;min-height:0}.subscription-current-art{flex-direction:row;justify-content:flex-start}.subscription-orbit{width:70px;height:70px}.subscription-orbit svg{width:28px;height:28px}.subscription-options{grid-template-columns:1fr}.subscription-section-head{align-items:flex-start;flex-direction:column}.subscription-option>p{min-height:0}}
+
+
+/* UX navigation refinement */
+.gift-tabs,.memory-subnav{display:flex;align-items:center;gap:7px;padding:5px;background:#f0ebe5;border:1px solid #e8dfd8;border-radius:13px;width:max-content;max-width:100%;margin:0 0 22px;flex-wrap:wrap}
+.gift-tabs button,.memory-subnav button{border:0;background:transparent;color:#777078;border-radius:9px;padding:10px 15px;font:700 11px 'DM Sans',sans-serif;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.gift-tabs button.active,.memory-subnav button.active{background:#fffdf9;color:#302a32;box-shadow:0 2px 8px rgba(54,42,43,.07)}
+.gift-tabs button span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:20px;background:#eee7e1;color:#7d7377;font-size:9px}
+.memory-subnav{margin-top:-10px}
+.sidebar nav{gap:5px}.sidebar .nav-link{min-height:44px;padding:11px 13px}.sidebar-bottom{margin-top:auto}
+@media(max-width:600px){.gift-tabs,.memory-subnav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.memory-subnav{grid-template-columns:repeat(3,minmax(0,1fr))}.gift-tabs button,.memory-subnav button{padding:10px 8px;font-size:10px}}
