@@ -1,34 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Award, Bell, CalendarDays, Check, CheckCheck, ChevronDown, ChevronRight, CircleHelp, Clock3, Copy, Gem, Gift, Heart, Home, Inbox, ImagePlus, Images, LogOut, Menu, MessageCircle, MoreHorizontal, Plus, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Star, Ticket, TrendingUp, User, Users, X, Zap } from 'lucide-react';
 
-const seed = [
- {id:'book-1',title:'Pequenas grandes aventuras',kind:'romantico',from:'Você',to:'Alex',cover:'#f6a5a0',message:'Um monte de desculpas para estarmos juntos. 💌',created:'08 dez 2026',tickets:[
-  {id:'t1',title:'Um jantar escolhido por você',description:'Uma noite sem pressa, com comida boa e sobremesa.',status:'available',suggestions:[]},
-  {id:'t2',title:'Vale uma sessão cinema em casa',description:'Você escolhe o filme e eu preparo tudo.',status:'pending',suggestions:[]},
-  {id:'t3',title:'Café da manhã na cama',description:'Com direito a café, fruta e conversa.',status:'used',usedAt:'06 dez 2026',suggestions:[]},
-  {id:'t4',title:'Um passeio surpresa',description:'Destino secreto. Só precisa ir comigo.',status:'available',suggestions:[]}
- ]},
- {id:'book-2',title:'Amizade em modo aventura',kind:'amizade',from:'Bia',to:'Você',cover:'#b9c9f5',message:'Porque a vida fica melhor quando a gente se encontra.',created:'02 dez 2026',tickets:[
-  {id:'t5',title:'Vale um café e fofoca',description:'Atualizações da vida, sem hora para acabar.',status:'available',suggestions:[]},
-  {id:'t6',title:'Uma tarde de rolê aleatório',description:'A gente decide na hora.',status:'available',suggestions:[]},
-  {id:'t7',title:'Ajuda na mudança de planos',description:'Eu apareço com disposição e playlist.',status:'used',usedAt:'04 dez 2026',suggestions:[]}
- ]},
- {id:'book-3',title:'Um presente só seu',kind:'especial',from:'Você',to:'Dani',cover:'#c8b4e8',message:'Para celebrar tudo que faz você ser você.',created:'28 nov 2026',tickets:[
-  {id:'t8',title:'Um dia do seu jeito',description:'Você escolhe o ritmo e o programa.',status:'available',suggestions:[]},
-  {id:'t9',title:'Vale uma carta feita à mão',description:'Palavras guardadas só para você.',status:'available',suggestions:[]}
- ]}
-];
+const seed = [];
 const kindInfo = {
  romantico:{label:'Romântico',emoji:'♡',className:'romantic',sub:'Para viver a dois'},
  amizade:{label:'Amizade',emoji:'✳',className:'friendship',sub:'Para colecionar histórias'},
  especial:{label:'Especial',emoji:'✦',className:'special',sub:'Do seu jeito, para alguém único'}
 };
-const initialActivity = [
- {id:'a1',type:'request',title:'Alex pediu para usar “Vale uma sessão cinema em casa”',detail:'Pequenas grandes aventuras',time:'Há 12 min',status:'pending',bookId:'book-1',ticketId:'t2'},
- {id:'a2',type:'used',title:'“Café da manhã na cama” foi aprovado',detail:'Pequenas grandes aventuras',time:'06 dez',status:'done'}
-];
+const initialActivity = [];
 const uid = () => Math.random().toString(36).slice(2,9);
-function readStore(){try{const x=JSON.parse(localStorage.getItem('gmt-demo'));return x&&x.books?x:null}catch{return null}}
+function readStore(){try{const x=JSON.parse(localStorage.getItem('gmt-demo'));if(!x||!x.books)return null;const demoIds=['book-1','book-2','book-3'];return {...x,books:x.books.filter(b=>!demoIds.includes(b.id)),activity:(x.activity||[]).filter(a=>!['a1','a2'].includes(a.id)&&!demoIds.includes(a.bookId))}}catch{return null}}
 function App(){
  const [store,setStore]=useState(()=>readStore()||{books:seed,activity:initialActivity,profile:{name:'Giovanna',email:'giovanna@email.com',avatar:'G'}});
  const [page,setPage]=useState('home');
